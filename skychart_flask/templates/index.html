@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyChart Flask</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<aside id="panel">
+  <h1>SkyChart <small>Flask · v{{ version }}</small></h1>
+
+  <div class="search">
+    <input id="q" type="search" placeholder="Find: M31, Sirius, Jupiter, Orion…" autocomplete="off">
+    <ul id="hits" hidden></ul>
+  </div>
+
+  <details open>
+    <summary>Time &amp; place</summary>
+    <label>Date / time (your clock)
+      <input id="dt" type="datetime-local" step="1">
+    </label>
+    <div class="row">
+      <button data-step="-86400">−1 d</button><button data-step="-3600">−1 h</button>
+      <button id="now">Now</button>
+      <button data-step="3600">+1 h</button><button data-step="86400">+1 d</button>
+    </div>
+    <div class="row two">
+      <label>Latitude °<input id="lat" type="number" step="0.001" min="-90" max="90"></label>
+      <label>Longitude ° (E+)<input id="lon" type="number" step="0.001" min="-180" max="180"></label>
+    </div>
+    <div class="row">
+      <select id="city">
+        <option value="">Cities…</option>
+        <option value="50.110,8.682">Frankfurt</option><option value="35.689,51.389">Tehran</option>
+        <option value="51.507,-0.128">London</option><option value="40.713,-74.006">New York</option>
+        <option value="35.676,139.650">Tokyo</option><option value="-33.869,151.209">Sydney</option>
+        <option value="-22.907,-43.173">Rio de Janeiro</option><option value="-26.204,28.047">Johannesburg</option>
+      </select>
+      <button id="geo">Use my location</button>
+    </div>
+  </details>
+
+  <details open>
+    <summary>View</summary>
+    <div class="row two">
+      <label>Chart frame<select id="frame"></select></label>
+      <label>Projection<select id="projection"></select></label>
+    </div>
+    <label>Field of view: <b id="fovv"></b>°<input id="fov" type="range" min="0" max="1000" value="500"></label>
+    <label>Rotation: <b id="rotv">0</b>°<input id="rotation" type="range" min="-180" max="180" value="0"></label>
+    <div class="row two">
+      <label>Theme<select id="theme"></select></label>
+      <label>Constellation lines<select id="const_style"></select></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="flip"> Mirror image</label>
+    <label class="chk"><input type="checkbox" id="date_equinox"> Equinox of date (default J2000)</label>
+  </details>
+
+  <details open>
+    <summary>Layers</summary>
+    <div class="grid2" id="layers"></div>
+    <label class="chk"><input type="checkbox" id="mag_auto" checked> Automatic limiting magnitude</label>
+    <label>Star magnitude limit: <b id="magv">auto</b><input id="mag" type="range" min="2" max="12" step="0.1" value="8" disabled></label>
+  </details>
+
+  <details>
+    <summary>Sun, Moon &amp; planets</summary>
+    <table id="bodies"><thead><tr><th>Body</th><th>Mag</th><th>Alt</th><th>Rise</th><th>Transit</th><th>Set</th></tr></thead><tbody></tbody></table>
+  </details>
+
+  <details id="objbox" open>
+    <summary>Selected object</summary>
+    <div id="obj">Click the chart to identify objects. Drag to pan, scroll to zoom.</div>
+  </details>
+
+  <p class="foot">Port of the core of <a href="https://github.com/pchev/skychart">Cartes du Ciel</a> · GPL-2.0-or-later</p>
+</aside>
+
+<main id="stage">
+  <img id="chart" alt="Sky chart" draggable="false">
+  <div id="readout"></div>
+  <div id="busy" hidden>rendering…</div>
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

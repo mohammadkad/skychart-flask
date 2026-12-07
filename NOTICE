@@ -1,0 +1,31 @@
+skychart-flask
+==============
+
+This project is a Python/Flask port of the core of Cartes du Ciel (SkyChart),
+Copyright (C) 2002-2026 Patrick Chevalley and contributors,
+https://github.com/pchev/skychart  (GNU GPL v2 or later).
+
+It reuses algorithms, the file formats and the data files of that project, so
+it is distributed under the same terms: GNU General Public License, version 2
+or (at your option) any later version.  See LICENSE.
+
+Data bundled in skychart_flask/data/ (converted by build_data.py)
+-----------------------------------------------------------------
+* Stars: Hipparcos / extended Hipparcos catalog as distributed with Cartes du
+  Ciel (tools/cat/xhip), ESA 1997, positions at epoch 2016.0.
+* Deep-sky objects: OpenNGC by Mattia Verga, CC-BY-SA-4.0,
+  https://github.com/mattiaverga/OpenNGC
+* Constellation lines, boundaries, labels and the Milky Way outline:
+  Cartes du Ciel data files (tools/data).
+
+Algorithms
+----------
+* J. Meeus, Astronomical Algorithms (2nd ed.): time, precession, sidereal time.
+* E. M. Standish, JPL, Keplerian Elements for Approximate Positions of the
+  Major Planets.
+* P. Schlyter, How to compute planetary positions (compact Moon series).
+* F. Espenak & J. Meeus: delta-T polynomial expressions.
+
+Author + Claude
+----------
+Mohammad Kadkhodaei.
